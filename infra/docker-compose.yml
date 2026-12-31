@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:18-alpine
+    container_name: stockresearch-postgres
+    environment:
+      POSTGRES_DB: stockresearch
+      POSTGRES_USER: stockresearch
+      POSTGRES_PASSWORD: stockresearch_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stockresearch -d stockresearch"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    container_name: stockresearch-azurite
+    command: "azurite-blob --blobHost 0.0.0.0 --blobPort 10000 --loose"
+    ports:
+      - "10000:10000"
+    volumes:
+      - azurite_data:/data
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    container_name: stockresearch-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      azurite:
+        condition: service_started
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=stockresearch;Username=stockresearch;Password=stockresearch_dev_password"
+      BlobStorage__ConnectionString: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:
+  azurite_data:
