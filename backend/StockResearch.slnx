@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StockResearch.Api/StockResearch.Api.csproj" />
+    <Project Path="src/StockResearch.Core/StockResearch.Core.csproj" />
+    <Project Path="src/StockResearch.Modules.CompanyDesk/StockResearch.Modules.CompanyDesk.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StockResearch.Core.Tests/StockResearch.Core.Tests.csproj" />
+    <Project Path="tests/StockResearch.Integration.Tests/StockResearch.Integration.Tests.csproj" />
+  </Folder>
+</Solution>

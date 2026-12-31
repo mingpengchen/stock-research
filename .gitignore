@@ -1,0 +1,41 @@
+# Build artifacts
+bin/
+obj/
+out/
+dist/
+build/
+publish/
+wwwroot/
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+appsettings.Development.json
+appsettings.Local.json
+
+# Test & coverage
+TestResults/
+coverage/
+*.trx
+*.coverage
+
+# Azurite local data
+__azurite_db_*.json
+__blobstorage__/
+__queuestorage__/
+azurite-data/
