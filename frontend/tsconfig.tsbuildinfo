@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/api/client.ts","./src/api/schema.d.ts","./src/panels/company-desk/Bloomberg1BfChart.tsx","./src/panels/company-desk/CompanyDeskDetails.tsx","./src/panels/company-desk/ValuationSection.tsx","./src/shared/Badges.tsx","./src/shared/EvidenceIntakeModal.tsx","./src/shared/SyncHealthDrawer.tsx"],"version":"5.9.3"}
